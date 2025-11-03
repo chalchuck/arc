@@ -12,11 +12,11 @@ The goal of this challenge is to test your ability at implementing a full-stack 
 
 ## The app must implement the following functionality:
 
-- There is only one entity, a user, which has the following two attributes:
+- There is only one entity, a user, which has the following two attributes: [DONE]
   - name: this is a required attribute
   - password this is required and must be **strong**
 
-- A password is considered **strong** if all of the following conditions are met:
+- A password is considered **strong** if all of the following conditions are met: [DONE]
   - It has at least 10 characters and at most 16 characters.
   - It contains at least one lowercase character, one uppercase character and one digit.
   - It cannot contain three repeating characters in a row (e.g. "...zzz..." is not strong, but "...zz...z..." is strong, assuming other conditions are met).
