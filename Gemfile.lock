@@ -290,6 +290,8 @@ GEM
       rubocop-rails (>= 2.30)
     ruby-progressbar (1.13.0)
     securerandom (0.4.1)
+    shoulda-matchers (7.0.1)
+      activesupport (>= 7.1)
     sqlite3 (2.7.4-aarch64-linux-gnu)
     sqlite3 (2.7.4-aarch64-linux-musl)
     sqlite3 (2.7.4-arm-linux-gnu)
@@ -372,6 +374,7 @@ DEPENDENCIES
   rails (~> 8.1.1)
   rspec-rails (>= 7.0.0)
   rubocop-rails-omakase
+  shoulda-matchers
   sqlite3 (>= 2.1)
   standard
   stimulus-rails
