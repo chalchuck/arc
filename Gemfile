@@ -15,6 +15,7 @@ gem "stimulus-rails"
 gem "bcrypt", "~> 3.1.7"
 
 gem "bootsnap", require: false
+gem "csv"
 
 # Deployment
 gem "kamal", require: false
