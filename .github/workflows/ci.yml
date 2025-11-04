@@ -85,6 +85,6 @@ jobs:
           RAILS_ENV: test
 
       - name: Run tests
-        run: bin/rspec
+        run: rspec ./spec
         env:
           RAILS_ENV: test
