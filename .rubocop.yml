@@ -13,3 +13,7 @@ Style/HashSyntax:
 
 Style/StringLiterals:
   EnforcedStyle: double_quotes
+
+Naming/PredicateMethod:
+  AllowedMethods:
+    - save
