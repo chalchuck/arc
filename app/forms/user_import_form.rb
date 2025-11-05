@@ -13,14 +13,7 @@ class UserImportForm
   def save
     return false unless valid?
 
-    @results = []
-
-    CSV.foreach(csv_file.path, headers: true).with_index(2) do |row, line_number|
-      next if row_empty?(row)
-
-      @results << process_row(row, line_number)
-    end
-
+    @results = process_csv_rows
     true
   end
 
@@ -29,13 +22,25 @@ class UserImportForm
   end
 
   def failure_count
-    results.count { !it.success? }
+    results.count(&:failure?)
   end
 
   private
 
+  def process_csv_rows
+    results = []
+
+    CSV.foreach(csv_file.path, headers: true).with_index(2) do |row, line_number|
+      next if row_empty?(row)
+
+      results << process_row(row, line_number)
+    end
+
+    results
+  end
+
   def row_empty?(row)
-    row.fields.all?(&:nil?) || row.fields.all? { it.to_s.strip.empty? }
+    row.fields.all? { it.nil? || it.to_s.strip.empty? }
   end
 
   def process_row(row, line_number)

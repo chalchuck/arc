@@ -62,6 +62,10 @@ input[type="file"] {
   display: inline-block;
 }
 
+.btn-primary:hover {
+  background: #2980b9;
+}
+
 .errors {
   background: #fee;
   border: 1px solid #fcc;

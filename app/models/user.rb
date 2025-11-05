@@ -4,8 +4,9 @@ class User < ApplicationRecord
   validates :name, presence: true, length: {minimum: 2, maximum: 50}
 
   with_options if: :password_required? do
-    validates :password, password: true
-    validates :password, length: {minimum: 10, maximum: 16, message: "must be between 10 and 16 characters"}
+    validates :password,
+      password: true,
+      length: {minimum: 10, maximum: 16, message: "must be between 10 and 16 characters"}
   end
 
   private
