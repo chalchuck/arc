@@ -13,7 +13,7 @@ RSpec.describe "UserImports" do
       end
 
       it "returns success and turbo stream response" do
-        post user_imports_path, params: { user_import_form: { csv_file: valid_csv } }
+        post user_imports_path, params: {user_import_form: {csv_file: valid_csv}}
 
         expect(response).to have_http_status(:success)
         expect(response.media_type).to eq("text/vnd.turbo-stream.html")
@@ -22,7 +22,7 @@ RSpec.describe "UserImports" do
 
       it "creates users from CSV" do
         expect {
-          post user_imports_path, params: { user_import_form: { csv_file: valid_csv } }
+          post user_imports_path, params: {user_import_form: {csv_file: valid_csv}}
         }.to change(User, :count).by(2)
       end
     end
@@ -33,7 +33,7 @@ RSpec.describe "UserImports" do
       end
 
       it "returns unprocessable entity and turbo stream response" do
-        post user_imports_path, params: { user_import_form: { csv_file: invalid_csv } }
+        post user_imports_path, params: {user_import_form: {csv_file: invalid_csv}}
 
         expect(response).to have_http_status(:unprocessable_entity)
         expect(response.media_type).to eq("text/vnd.turbo-stream.html")
@@ -42,7 +42,7 @@ RSpec.describe "UserImports" do
 
       it "does not create any users" do
         expect {
-          post user_imports_path, params: { user_import_form: { csv_file: invalid_csv } }
+          post user_imports_path, params: {user_import_form: {csv_file: invalid_csv}}
         }.not_to change(User, :count)
       end
     end
