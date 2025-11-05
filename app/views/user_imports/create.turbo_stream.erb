@@ -1,0 +1,9 @@
+<% if @import_form.errors.any? %>
+  <%= turbo_stream.replace "upload_form" do %>
+    <%= render partial: "form", locals: {import_form: @import_form} %>
+  <% end %>
+<% else %>
+  <%= turbo_stream.replace "results" do %>
+    <%= render partial: "results", locals: {import_form: @import_form} %>
+  <% end %>
+<% end %>
