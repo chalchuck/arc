@@ -31,7 +31,7 @@ The goal of this challenge is to test your ability at implementing a full-stack 
   - abcdefghijklmnop (this does not contain an uppercase character or a digit)
   - AAAfk1swods (this contains three repeating characters, namely AAA)
 
-When I visit the homepage of the website,
+When I visit the homepage of the website,[DONE]
   1. I can upload a CSV file of names and passwords (this is all that I can do when I visit the homepage).
   2. After uploading the CSV file, I see the results of the uploaded CSV.
   3. For each row in the CSV file: the system will attempt to create a User in the database and display the result of each row on the website:
