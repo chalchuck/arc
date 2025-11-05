@@ -10,13 +10,13 @@ class UserImportsController < ApplicationController
       render turbo_stream: turbo_stream.replace(
         "results",
         partial: "user_imports/results",
-        locals: { import_form: @import_form }
+        locals: {import_form: @import_form}
       )
     else
       render turbo_stream: turbo_stream.replace(
         "upload_form",
         partial: "user_imports/form",
-        locals: { import_form: @import_form }
+        locals: {import_form: @import_form}
       ), status: :unprocessable_entity
     end
   end
