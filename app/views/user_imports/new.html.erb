@@ -1,0 +1,13 @@
+<% content_for :title, "Import Users" %>
+
+<div class="container">
+  <h1>Import Users from CSV</h1>
+
+  <%= turbo_frame_tag "upload_form" do %>
+    <%= render partial: "form", locals: { import_form: @import_form } %>
+  <% end %>
+
+  <%= turbo_frame_tag "results" do %>
+    <!-- Results will magically appear here -->
+  <% end %>
+</div>

@@ -1,0 +1,40 @@
+<div class="summary">
+  <p><strong>Total rows processed:</strong> <%= import_form.results.size %></p>
+  <p><strong>Successful:</strong> <span class="success"><%= import_form.success_count %></span></p>
+  <p><strong>Failed:</strong> <span class="failure"><%= import_form.failure_count %></span></p>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Line</th>
+      <th>Name</th>
+      <th>Status</th>
+      <th>Errors</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% import_form.results.each do |result| %>
+      <tr class="<%= result.success? ? 'success' : 'failure' %>">
+        <td><%= result.line_number %></td>
+        <td><%= result.name %></td>
+        <td>
+          <% if result.success? %>
+            <span class="badge success">Success</span>
+          <% else %>
+            <span class="badge failure">Failed</span>
+          <% end %>
+        </td>
+        <td>
+          <% if result.failure? %>
+            <ul>
+              <% result.errors.each do |error| %>
+                <li><%= error %></li>
+              <% end %>
+            </ul>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
