@@ -45,4 +45,18 @@ Muhammad,QPFJWz1343439
 Maria Turing,AAAfk1swods
 Isabella,Abc123
 Axel,000aaaBBBccccDDD
-csv
+```
+
+# My Submission
+
+## Live Demo
+**[View Live Application](https://nearcut.charlesongao.com/)**
+
+## Implementation Overview
+
+This Rails application implements a CSV user import system with the following features:
+
+- **Single-page interface** for CSV file upload
+- **Real-time validation** and results display using Turbo Streams
+- **Comprehensive password strength validation**
+- **Per-row error reporting** for invalid entries
