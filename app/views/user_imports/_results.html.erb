@@ -9,6 +9,7 @@
     <tr>
       <th>Line</th>
       <th>Name</th>
+      <th>Password</th>
       <th>Status</th>
       <th>Errors</th>
     </tr>
@@ -18,6 +19,7 @@
       <tr class="<%= result.success? ? 'success' : 'failure' %>">
         <td><%= result.line_number %></td>
         <td><%= result.name %></td>
+        <td><%= result.password %></td>
         <td>
           <% if result.success? %>
             <span class="badge success">Success</span>

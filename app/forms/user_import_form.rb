@@ -42,30 +42,31 @@ class UserImportForm
     user = User.new(name: row["name"], password: row["password"])
 
     if user.save
-      Result.success(line_number, user.name)
+      Result.success(line_number, user.name, user.password)
     else
-      Result.failure(line_number, row["name"], user.errors.full_messages)
+      Result.failure(line_number, row["name"], user.password, user.errors.full_messages)
     end
   rescue => e
-    Result.failure(line_number, row["name"], [e.message])
+    Result.failure(line_number, row["name"], user.password, [e.message])
   end
 
   class Result
-    attr_reader :line_number, :name, :errors
+    attr_reader :line_number, :name, :password, :errors
 
-    def initialize(line_number:, name:, errors: [], success: false)
+    def initialize(line_number:, name:, password:, errors: [], success: false)
       @line_number = line_number
       @name = name
+      @password = password
       @errors = errors
       @success = success
     end
 
-    def self.success(line_number, name)
-      new(line_number:, name:, success: true)
+    def self.success(line_number, name, password)
+      new(line_number:, name:, password:, success: true)
     end
 
-    def self.failure(line_number, name, errors)
-      new(line_number:, name:, errors:, success: false)
+    def self.failure(line_number, name, password, errors)
+      new(line_number:, name:, password:, errors:, success: false)
     end
 
     def success?
