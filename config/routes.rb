@@ -5,6 +5,8 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  resources :user_imports, only: [:new, :create]
+  get "/.well-known/appspecific/com.chrome.devtools.json" => redirect("/")
+
+  root "user_imports#new"
 end

@@ -1,0 +1,33 @@
+<% if import_form.errors.any? %>
+  <div class="errors">
+    <h3><%= pluralize(import_form.errors.count, "error") %> prevented this upload:</h3>
+    <ul>
+      <% import_form.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<div data-controller="file-upload">
+  <%= form_with(model: import_form, url: user_imports_path, method: :post, data: { file_upload_target: "form" }) do |form| %>
+    <div class="form-group">
+      <%= form.file_field :csv_file,
+                          accept: ".csv",
+                          data: {
+                            file_upload_target: "fileInput",
+                            action: "change->file-upload#fileSelected"
+                          },
+                          style: "display: none;" %>
+
+      <button type="button"
+              class="btn-primary"
+              data-file-upload-target="button"
+              data-action="click->file-upload#triggerUpload">
+        Choose CSV File
+      </button>
+
+      <small>Maximum 2MB file size. Required headers: name, password</small>
+    </div>
+  <% end %>
+</div>
