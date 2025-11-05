@@ -29,13 +29,13 @@ class UserImportForm
   end
 
   def failure_count
-    results.count { |result| !result.success? }
+    results.count { !it.success? }
   end
 
   private
 
   def row_empty?(row)
-    row.fields.all?(&:nil?) || row.fields.all? { |field| field.to_s.strip.empty? }
+    row.fields.all?(&:nil?) || row.fields.all? { it.to_s.strip.empty? }
   end
 
   def process_row(row, line_number)
