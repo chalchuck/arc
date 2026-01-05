@@ -12,7 +12,7 @@ gem "turbo-rails"
 gem "stimulus-rails"
 
 # Password Encryption
-gem "bcrypt", "~> 3.1.7"
+gem "bcrypt", "~> 3.1.21"
 
 gem "bootsnap", require: false
 gem "csv"
